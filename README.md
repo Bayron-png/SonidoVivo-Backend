@@ -56,7 +56,7 @@ Documentación interactiva con **Swagger UI** (OpenAPI 3), compuesta en `src/con
 
 | Entorno | Dirección |
 | :--- | :--- |
-| Desplegado (EC2) | `http://98.87.152.213:3000/api-docs` |
+| Desplegado (EC2) | `http://<IP_PUBLICA_INSTANCIA>:3000/api-docs` |
 | Local | `http://localhost:3000/api-docs` |
 
 La especificación en JSON está disponible en `/api-docs.json`.
