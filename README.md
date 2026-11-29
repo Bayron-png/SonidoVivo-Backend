@@ -37,7 +37,7 @@ como `Authorization: Bearer <token>` y el rol `Administrador`. Sin token se
 responde `401`; con un rol distinto, `403`. Configure `JWT_SECRET` para firmar y
 verificar los tokens.
 
-CORS solo permite el origen indicado en `FRONTEND_URL`. En desarrollo, si no se
+CORS solo permite el origen indicado en `FRONTEND_URL`. Si no se
 define, se permite `http://localhost:5173`; en despliegue configure esa variable
 con la URL de origen del frontend.
 
