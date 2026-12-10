@@ -109,7 +109,24 @@ INSERT INTO productos (id, nombre, categoria, categoria_slug, marca, modelo, sto
 INSERT INTO productos (id, nombre, categoria, categoria_slug, marca, modelo, stock, precio, descripcion, imagen) VALUES ('ES004', 'Monitor de Estudio 5"', 'Estudio y Grabación', 'estudio-y-grabacion', 'Yamaha', 'HS5', '2', '349990', 'Altavoz activo, respuesta plana, ideal mezcla.', '/productos/estudio-grabacion/es004.png') ON CONFLICT (id) DO UPDATE SET nombre = EXCLUDED.nombre, categoria = EXCLUDED.categoria, categoria_slug = EXCLUDED.categoria_slug, marca = EXCLUDED.marca, modelo = EXCLUDED.modelo, stock = EXCLUDED.stock, precio = EXCLUDED.precio, descripcion = EXCLUDED.descripcion, imagen = EXCLUDED.imagen, activo = TRUE;
 INSERT INTO productos (id, nombre, categoria, categoria_slug, marca, modelo, stock, precio, descripcion, imagen) VALUES ('ES005', 'Pop Filter para Micrófono', 'Estudio y Grabación', 'estudio-y-grabacion', 'Sennheiser', 'MZP 40', '8', '14990', 'Doble malla, brazo flexible con clip.', '/productos/estudio-grabacion/es005.png') ON CONFLICT (id) DO UPDATE SET nombre = EXCLUDED.nombre, categoria = EXCLUDED.categoria, categoria_slug = EXCLUDED.categoria_slug, marca = EXCLUDED.marca, modelo = EXCLUDED.modelo, stock = EXCLUDED.stock, precio = EXCLUDED.precio, descripcion = EXCLUDED.descripcion, imagen = EXCLUDED.imagen, activo = TRUE;
 
--- 7. Tabla principal de pedidos
+-- 7. Tabla independiente de categorías
+CREATE TABLE IF NOT EXISTS categorias (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE,
+    slug VARCHAR(100) NOT NULL UNIQUE,
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    actualizado_en TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Sincroniza las categorías utilizadas por el catálogo inicial
+INSERT INTO categorias (nombre, slug)
+SELECT DISTINCT categoria, categoria_slug
+FROM productos
+ON CONFLICT (nombre) DO UPDATE
+SET slug = EXCLUDED.slug,
+    actualizado_en = CURRENT_TIMESTAMP;
+
+-- 8. Tabla principal de pedidos
 CREATE TABLE IF NOT EXISTS pedidos (
     id SERIAL PRIMARY KEY,
 

@@ -89,6 +89,10 @@ La especificación en JSON está disponible en `/api-docs.json`.
 | PUT | `/api/v1/catalogo/:id` | Administrador |
 | DELETE | `/api/v1/catalogo/:id` | Administrador |
 | PATCH | `/api/v1/catalogo/:id/activar` | Administrador |
+| GET | `/api/v1/categorias` | Público |
+| POST | `/api/v1/categorias` | Administrador |
+| PUT | `/api/v1/categorias/:id` | Administrador |
+| DELETE | `/api/v1/categorias/:id` | Administrador |
 | POST | `/api/v1/pedidos` | Cliente |
 | GET | `/api/v1/pedidos/mios` | Cliente |
 | GET | `/api/v1/pedidos/:id` | Cliente (propios), Administrador, Vendedor |
@@ -259,6 +263,7 @@ Las rutas no acceden directamente a la base de datos: los controladores delegan 
 | **Modificar producto** | Listo | Endpoint `PUT /api/v1/catalogo/:id`. Permite modificar los campos enviados y requiere token JWT de administrador. |
 | **Eliminar o desactivar producto** | Listo | Endpoint `DELETE /api/v1/catalogo/:id`. Desactiva el producto sin eliminarlo y requiere token JWT de administrador. |
 | **Activar producto** | Listo | Endpoint `PATCH /api/v1/catalogo/:id/activar`. Reactiva el producto y requiere token JWT de administrador. |
+| **Gestionar categorías** | Listo | Endpoints públicos de consulta y gestión protegida para crear, modificar y eliminar categorías. Al modificar una categoría se actualizan los productos asociados. |
 
 ### Catálogo de productos
 
@@ -308,6 +313,43 @@ Para modificar un producto se puede enviar solo los campos que deben cambiar:
 ```
 
 `DELETE /api/v1/catalogo/:id` realiza una desactivación lógica: establece `activo = false` sin eliminar el registro.
+
+### Gestión de categorías
+
+Las categorías se almacenan en la tabla `categorias`. Consultarlas no requiere autenticación:
+
+```text
+GET /api/v1/categorias
+```
+
+Crear o modificar categorías requiere iniciar sesión como administrador:
+
+```text
+POST /api/v1/categorias
+PUT /api/v1/categorias/:id
+DELETE /api/v1/categorias/:id
+Authorization: Bearer <token>
+```
+
+Ejemplo para crear una categoría:
+
+```json
+{
+  "nombre": "Guitarras Acústicas",
+  "slug": "guitarras-acusticas"
+}
+```
+
+Para modificarla se puede enviar solo el nombre o solo el slug:
+
+```json
+{
+  "nombre": "Guitarras Folclóricas",
+  "slug": "guitarras-folcloricas"
+}
+```
+
+Cuando se modifica una categoría, el cambio se aplica automáticamente a todos los productos que usan su nombre o slug anteriores. No se puede eliminar una categoría mientras tenga productos asociados.
 
 ## Material Complementario
 - [Drive | Sonido Vivo](https://drive.google.com/drive/folders/12_GrU2BjxDYlcv_tYToIAlKlEODdBjeE?usp=drive_link)

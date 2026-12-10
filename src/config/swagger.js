@@ -2,6 +2,7 @@ const authPaths = require('./swagger/auth');
 const usuarioPaths = require('./swagger/usuarios');
 const catalogoPaths = require('./swagger/catalogo');
 const pedidoPaths = require('./swagger/pedidos');
+const categoriaPaths = require('./swagger/categorias');
 
 const swaggerSpec = {
   openapi: '3.0.3',
@@ -19,6 +20,7 @@ const swaggerSpec = {
     { name: 'Autenticación', description: 'Registro e inicio de sesión (rutas públicas)' },
     { name: 'Usuarios', description: 'Gestión de usuarios (solo Administrador)' },
     { name: 'Catálogo', description: 'Consulta pública y gestión de productos (gestión solo Administrador)' },
+    { name: 'Categorías', description: 'Consulta pública y gestión de categorías (gestión solo Administrador)' },
     {name: 'Pedidos', description: 'Creación, consultas, cambios de estado y cancelación de pedidos'},
   ],
   paths: {
@@ -26,6 +28,7 @@ const swaggerSpec = {
     ...usuarioPaths,
     ...catalogoPaths,
     ...pedidoPaths,
+    ...categoriaPaths,
   },
   components: {
     securitySchemes: {
@@ -100,6 +103,32 @@ const swaggerSpec = {
           descripcion: { type: 'string', example: 'Guitarra eléctrica de seis cuerdas' },
           imagen: { type: 'string', example: 'https://sonidovivo.cl/images/gtr-001.jpg' },
           activo: { type: 'boolean', example: true },
+        },
+      },
+      CategoriaRequest: {
+        type: 'object',
+        required: ['nombre', 'slug'],
+        properties: {
+          nombre: { type: 'string', example: 'Guitarras Acústicas' },
+          slug: { type: 'string', pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$', example: 'guitarras-acusticas' },
+        },
+      },
+      ActualizarCategoriaRequest: {
+        type: 'object',
+        minProperties: 1,
+        properties: {
+          nombre: { type: 'string', example: 'Guitarras Folclóricas' },
+          slug: { type: 'string', pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$', example: 'guitarras-folcloricas' },
+        },
+      },
+      Categoria: {
+        type: 'object',
+        properties: {
+          id: { type: 'integer', example: 1 },
+          nombre: { type: 'string', example: 'Guitarras Acústicas' },
+          slug: { type: 'string', example: 'guitarras-acusticas' },
+          creado_en: { type: 'string', format: 'date-time' },
+          actualizado_en: { type: 'string', format: 'date-time' },
         },
       },
       Producto: {
