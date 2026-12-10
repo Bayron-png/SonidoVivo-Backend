@@ -151,13 +151,15 @@ sudo -u postgres psql
 
    También se puede crear el usuario y la base de datos desde pgAdmin. Si PostgreSQL está en otro puerto o servidor, usar esos datos en los pasos siguientes.
 
-4. Desde la carpeta del proyecto, crea las tablas y roles ejecutando el script. Asegúrate de ejecutarlo en la misma base de datos configurada en `DB_NAME`; el script también crea `productos` y carga el catálogo inicial:
+4. Desde la carpeta del proyecto, crea las tablas y roles ejecutando el script. Asegúrate de ejecutarlo en la misma base de datos configurada en `DB_NAME`; el script también crea `productos`, `categorias` y carga el catálogo inicial:
 
    ```bash
    psql -h localhost -p 5432 -U sonidovivo_user -d sonidovivo -f src/database/CreacionTablas-SonidoVivo.sql
    ```
 
-   Ingresar la contraseña que se definió para `sonidovivo_user`. Como alternativa, abrir `src/database/CreacionTablas-SonidoVivo.sql` en el Query Tool de pgAdmin, conectado a la base `sonidovivo`, y ejecutar el script.
+   Ingresar la contraseña que se definió para `sonidovivo_user`. Como alternativa, abrir `src/database/CreacionTablas-SonidoVivo.sql` en el Query Tool de pgAdmin, conectado a la base `sonidovivo`, y ejecutar el script. La creación y sincronización de categorías está incluida en este mismo archivo, en la sección **7. Tabla independiente de categorías**.
+
+   Si la base ya existe y solo falta la tabla `categorias`, ejecutar únicamente el bloque de esa sección en pgAdmin o `psql` para no volver a cargar los datos iniciales del catálogo.
 
 5. Crea un archivo `.env` en la raíz del proyecto con la configuración del equipo:
 

@@ -110,6 +110,7 @@ INSERT INTO productos (id, nombre, categoria, categoria_slug, marca, modelo, sto
 INSERT INTO productos (id, nombre, categoria, categoria_slug, marca, modelo, stock, precio, descripcion, imagen) VALUES ('ES005', 'Pop Filter para Micrófono', 'Estudio y Grabación', 'estudio-y-grabacion', 'Sennheiser', 'MZP 40', '8', '14990', 'Doble malla, brazo flexible con clip.', '/productos/estudio-grabacion/es005.png') ON CONFLICT (id) DO UPDATE SET nombre = EXCLUDED.nombre, categoria = EXCLUDED.categoria, categoria_slug = EXCLUDED.categoria_slug, marca = EXCLUDED.marca, modelo = EXCLUDED.modelo, stock = EXCLUDED.stock, precio = EXCLUDED.precio, descripcion = EXCLUDED.descripcion, imagen = EXCLUDED.imagen, activo = TRUE;
 
 -- 7. Tabla independiente de categorías
+-- Este bloque también debe ejecutarse en bases existentes que aún no tengan esta tabla.
 CREATE TABLE IF NOT EXISTS categorias (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE,
