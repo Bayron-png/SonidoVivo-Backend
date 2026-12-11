@@ -192,6 +192,7 @@ const cambiarEstadoPedido = async (id, datos) => {
 
         if (
             error.codigo === 'TRANSICION_INVALIDA' ||
+            error.codigo === 'STOCK_INSUFICIENTE' ||
             error.codigo === 'STOCK_RESTAURACION_INVALIDA'
         ) {
             throw new AppError(error.message, 409);
