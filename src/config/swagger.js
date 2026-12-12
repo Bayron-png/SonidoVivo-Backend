@@ -17,7 +17,7 @@ const swaggerSpec = {
   },
   servers: [{ url: '/api/v1', description: 'Servidor actual' }],
   tags: [
-    { name: 'Autenticación', description: 'Registro e inicio de sesión (rutas públicas)' },
+    { name: 'Autenticación', description: 'Registro, inicio de sesión y revalidación de sesiones' },
     { name: 'Usuarios', description: 'Gestión de usuarios (solo Administrador)' },
     { name: 'Catálogo', description: 'Consulta pública y gestión de productos (gestión solo Administrador)' },
     { name: 'Categorías', description: 'Consulta pública y gestión de categorías (gestión solo Administrador)' },
@@ -175,6 +175,23 @@ const swaggerSpec = {
           },
         },
       },
+      MeRespuesta: {
+        type: 'object',
+        required: ['usuario'],
+        properties: {
+          usuario: {
+            type: 'object',
+            required: ['id', 'nombre', 'correo', 'rol'],
+            properties: {
+              id: {   type: 'integer',   example: 2, },
+              nombre: {  type: 'string',  example: 'Juan Pérez',},
+              correo: {  type: 'string',  format: 'email',  example: 'juan@example.com',},
+              rol: {  type: 'string',  example: 'Cliente',},
+            },
+          },
+        },
+      },
+
       CrearUsuarioAdminRequest: {
         type: 'object',
         required: ['nombre', 'correo', 'password', 'rol_id'],
