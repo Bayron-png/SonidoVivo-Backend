@@ -8,6 +8,9 @@ Desarrollo Fullstack II - 002D
 
 **Repositorio Frontend:** [Sonido Vivo | Frontend](https://github.com/Bayron-png/SonidoVivo)
 
+## Material Complementario
+- [Documentación Sonido Vivo](https://drive.google.com/drive/u/1/folders/1b014J50vcaebGabFsGWECAWnKcy4iPn6)
+
 ## Contexto
 Sonido Vivo es una tienda de instrumentos musicales que actualmente es atendida solo por su dueño y dos vendedores. Se ofrece un amplio catálogo de instrumentos y accesorios, pero últimamente reciben muchos pedidos por WhatsApp e Instagram, saturando al personal y llevando a perder ventas por no atender las mismas a tiempo.
 
@@ -352,6 +355,3 @@ Para modificarla se puede enviar solo el nombre o solo el slug:
 ```
 
 Cuando se modifica una categoría, el cambio se aplica automáticamente a todos los productos que usan su nombre o slug anteriores. No se puede eliminar una categoría mientras tenga productos asociados.
-
-## Material Complementario
-- [Drive | Sonido Vivo](https://drive.google.com/drive/folders/12_GrU2BjxDYlcv_tYToIAlKlEODdBjeE?usp=drive_link)
