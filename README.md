@@ -10,6 +10,7 @@ Desarrollo Fullstack II - 002D
 
 ## Material Complementario
 - [Documentación Sonido Vivo](https://drive.google.com/drive/u/1/folders/1b014J50vcaebGabFsGWECAWnKcy4iPn6)
+- [Video de Presentación EFT](https://enlacevideo.com)
 
 ## Contexto
 Sonido Vivo es una tienda de instrumentos musicales que actualmente es atendida solo por su dueño y dos vendedores. Se ofrece un amplio catálogo de instrumentos y accesorios, pero últimamente reciben muchos pedidos por WhatsApp e Instagram, saturando al personal y llevando a perder ventas por no atender las mismas a tiempo.
